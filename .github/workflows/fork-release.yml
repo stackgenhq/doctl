@@ -24,9 +24,10 @@ jobs:
 
       - uses: actions/setup-go@v6
         with:
-          go-version-file: go.mod
-          # Build with the newest Go patch release so standard-library fixes
-          # ship, not whatever Go the runner has cached.
+          # Not go-version-file: go.mod's "go 1.26.0" is an exact version, so
+          # check-latest could not move past it. Build with the newest 1.27
+          # patch release so standard-library fixes ship.
+          go-version: '1.27'
           check-latest: true
           cache: false
 
@@ -54,6 +55,7 @@ jobs:
           done
           (cd dist && sha256sum doctl-*.tar.gz > "doctl-${version}-checksums.sha256")
           go version
+          go version -m "build/linux-amd64/doctl" | head -1
           cat "dist/doctl-${version}-checksums.sha256"
 
       - name: Publish release
