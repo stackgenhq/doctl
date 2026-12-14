@@ -21,6 +21,7 @@ permissions:
 
 jobs:
   integration-tests:
+    if: github.repository == 'digitalocean/doctl'
     name: 'Integration Tests'
     strategy:
       matrix:
@@ -42,6 +43,7 @@ jobs:
         run: make test_integration
 
   beta-release:
+    if: github.repository == 'digitalocean/doctl'
     name: 'Beta Release'
     needs: integration-tests
     runs-on: ubuntu-latest
@@ -77,6 +79,7 @@ jobs:
   # HEAD-checks every artifact at the URL pattern action-doctl uses, so
   # customers pinning beta versions don't silently 404 if archive naming drifts.
   verify-action-doctl-urls:
+    if: github.repository == 'digitalocean/doctl'
     name: 'Verify action-doctl URL contract'
     needs: beta-release
     runs-on: ubuntu-latest
